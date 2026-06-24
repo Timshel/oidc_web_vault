@@ -18,7 +18,6 @@ import {
   LandingContentMaxWidthType,
   SecondaryContentLocationType,
 } from "@bitwarden/components";
-import { I18nPipe } from "@bitwarden/ui-common";
 
 import { CurrentAccountComponent } from "../../../auth/popup/account-switching/current-account.component";
 import { AccountSwitcherService } from "../../../auth/popup/account-switching/services/account-switcher.service";
@@ -80,7 +79,6 @@ const INITIAL_STATE: ExtensionAnonLayoutWrapperState = {
   imports: [
     AnonLayoutComponent,
     CurrentAccountComponent,
-    I18nPipe,
     SvgModule,
     PopOutComponent,
     PopupPageComponent,

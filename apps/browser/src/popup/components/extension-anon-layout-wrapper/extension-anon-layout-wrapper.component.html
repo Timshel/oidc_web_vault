@@ -7,12 +7,6 @@
     [showBackButton]="state().showBackButton"
     [pageTitle]="''"
   >
-    <div class="tw-w-32">
-      @if (state().showLogo) {
-        <bit-svg [content]="logo" [ariaLabel]="'appLogoLabel' | i18n"></bit-svg>
-      }
-    </div>
-
     <ng-container slot="end">
       <app-pop-out></app-pop-out>
       @if (state().showAcctSwitcher && hasLoggedInAccount()) {

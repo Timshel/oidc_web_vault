@@ -7,9 +7,9 @@ import {
   inject,
   signal,
 } from "@angular/core";
-import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { firstValueFrom, map } from "rxjs";
+import { firstValueFrom } from "rxjs";
 
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { getUserId } from "@bitwarden/common/auth/services/account.service";
@@ -61,21 +61,9 @@ export class ChangeKdfComponent implements OnInit {
    * The KDF algorithms the user is allowed to select, filtered by the SDK's environment-aware
    * compliance check. In a FIPS (gov) environment only PBKDF2 is compliant, so Argon2id is removed.
    */
-  protected readonly kdfOptions = toSignal(
-    this.sdkService.client$.pipe(
-      map((client) => {
-        const cipherSuite = client.crypto_cipher_suite();
-        return ALL_KDF_OPTIONS.filter((option) =>
-          cipherSuite.is_kdf_compliant(defaultKdfConfig(option.value).toSdkConfig()),
-        );
-      }),
-    ),
-    { initialValue: [] as KdfOption[] },
-  );
+  protected readonly kdfOptions = computed(() => ALL_KDF_OPTIONS); // allow Argon2id
 
-  protected readonly argon2Available = computed(() =>
-    this.kdfOptions().some((option) => option.value === KdfType.Argon2id),
-  );
+  protected readonly argon2Available = computed(() => true);
 
   protected readonly formGroup = this.formBuilder.group({
     kdf: new FormControl<KdfType>(KdfType.PBKDF2_SHA256, [Validators.required]),

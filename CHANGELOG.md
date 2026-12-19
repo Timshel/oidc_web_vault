@@ -1,5 +1,9 @@
 # Changelog
 
+# v2026.11.5-2
+
+- Always allow Argon2
+
 # v2026.11.5-1
 
 - Release based on `web-v2026.11.5`
